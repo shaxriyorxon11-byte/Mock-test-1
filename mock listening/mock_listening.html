@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Listening Mock</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  margin-top: 80px;
+}
+
+button {
+  padding: 15px 30px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* Small, almost invisible pause button trick */
+audio::-webkit-media-controls-play-button,
+audio::-webkit-media-controls-volume-slider {
+  display: none;
+}
+
+audio {
+  width: 300px;
+  height: 30px;
+  /* Make pause button tiny */
+  overflow: hidden;
+}
+</style>
+</head>
+<body>
+
+<h2>Listening Test</h2>
+<p>You will hear the recording once. Please do not refresh or replay.</p>
+
+<button id="startBtn">START LISTENING</button>
+
+<p id="status" style="color:red; font-weight:bold;"></p>
+
+<audio id="audio" preload="auto" controls controlsList="nodownload noplaybackrate">
+  <source src="listening.mp3" type="audio/mpeg">
+  Your browser does not support audio.
+</audio>
+
+<script>
+const startBtn = document.getElementById("startBtn");
+const audio = document.getElementById("audio");
+const status = document.getElementById("status");
+
+let started = false;
+
+startBtn.addEventListener("click", () => {
+  if (started) return;
+  started = true;
+  startBtn.disabled = true;
+  status.textContent = "Listening started. Do not refresh.";
+  audio.play();
+});
+
+// discourage replay (cannot block pause on phones)
+audio.addEventListener("ended", () => {
+  status.textContent = "Listening finished. Audio is now locked.";
+  audio.src = "";
+});
+</script>
+
+</body>
+</html>
